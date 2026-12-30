@@ -1,0 +1,126 @@
+{
+  "cycles": [
+    {
+      "created_at": "2026-06-15T13:40:48Z",
+      "cycle_slug": "cyc-001",
+      "event_names": [
+        "alerts.check.1",
+        "alerts.check.2",
+        "alerts.check.3",
+        "credentials.check.1",
+        "credentials.check.2",
+        "credentials.check.3",
+        "dns_queries.check.1",
+        "dns_queries.check.2",
+        "dns_queries.check.3",
+        "events.check.1",
+        "events.check.2",
+        "events.check.3",
+        "tokens.check.1",
+        "tokens.check.2",
+        "tokens.check.3"
+      ],
+      "head_hash": "c983b7d25c13c10d63e60fd7bf0c6c1793bd71f972fc14c315d17087583afb77",
+      "leaf_count": 15,
+      "merkle_root": "66ce27a2c467ea662030f3a967e86b567748b2ffd9505287c2b7899f7b3d2bfb",
+      "table_row_counts": {
+        "alerts": 3,
+        "credentials": 3,
+        "dns_queries": 3,
+        "events": 3,
+        "tokens": 3
+      }
+    },
+    {
+      "created_at": "2026-06-15T13:42:20Z",
+      "cycle_slug": "cyc-002",
+      "event_names": [
+        "alerts.check.1",
+        "alerts.check.2",
+        "alerts.check.3",
+        "credentials.check.1",
+        "credentials.check.2",
+        "credentials.check.3",
+        "dns_queries.check.1",
+        "dns_queries.check.2",
+        "dns_queries.check.3",
+        "events.check.1",
+        "events.check.2",
+        "events.check.3",
+        "tokens.check.1",
+        "tokens.check.2",
+        "tokens.check.3"
+      ],
+      "head_hash": "ed8e0d2b5a15b21746ee995c6a81e163558c0b01a4788ee469bcb640b4abb343",
+      "leaf_count": 15,
+      "merkle_root": "85e1b5ae981a6c5ac3b6a6966b8171877ec7efdf195ce0d4dc05ad08378bbbd2",
+      "table_row_counts": {
+        "alerts": 3,
+        "credentials": 3,
+        "dns_queries": 3,
+        "events": 3,
+        "tokens": 3
+      }
+    },
+    {
+      "created_at": "2026-06-15T13:43:55Z",
+      "cycle_slug": "cyc-003",
+      "event_names": [
+        "alerts.check.1",
+        "alerts.check.2",
+        "alerts.check.3",
+        "credentials.check.1",
+        "credentials.check.2",
+        "credentials.check.3",
+        "dns_queries.check.1",
+        "dns_queries.check.2",
+        "dns_queries.check.3",
+        "events.check.1",
+        "events.check.2",
+        "events.check.3",
+        "tokens.check.1",
+        "tokens.check.2",
+        "tokens.check.3"
+      ],
+      "head_hash": "a08c3eb6ba3ecf01b3df978e864f5239ffe83eefd1b6866adc78f24bb4eb84f8",
+      "leaf_count": 15,
+      "merkle_root": "518eb6313e761f597cc8aec3d2f59b2ddd9e9649e4ed0680100a77a31e701669",
+      "table_row_counts": {
+        "alerts": 3,
+        "credentials": 3,
+        "dns_queries": 3,
+        "events": 3,
+        "tokens": 3
+      }
+    }
+  ],
+  "event_names": [
+    "alerts.check.1",
+    "alerts.check.2",
+    "alerts.check.3",
+    "credentials.check.1",
+    "credentials.check.2",
+    "credentials.check.3",
+    "dns_queries.check.1",
+    "dns_queries.check.2",
+    "dns_queries.check.3",
+    "events.check.1",
+    "events.check.2",
+    "events.check.3",
+    "tokens.check.1",
+    "tokens.check.2",
+    "tokens.check.3"
+  ],
+  "generated_from": "attestkit/demo/fixtures/merkle-v2-leaves-*.json",
+  "latest_cycle": "cyc-003",
+  "sanitization": "synthetic rows only; canary principal replaced with <REDACTED>; no account ids, keys or live telemetry",
+  "tables": {
+    "alerts": 9,
+    "credentials": 9,
+    "dns_queries": 9,
+    "events": 9,
+    "tokens": 9
+  },
+  "total_rows": 45,
+  "triggered_total": 0
+}

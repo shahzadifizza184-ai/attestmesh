@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AttestMesh — Agentic Canary Integrity Desk</title>
+  <meta name="description" content="Open Agentic Web conforming canary evidence node with AttestKit Merkle verification and consent-gated irreversible actions.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">AM</span>
+      <div>
+        <h1>AttestMesh</h1>
+        <p class="tagline">Agentic canary integrity desk · Open Agentic Web</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge badge-ok" id="router-badge">Offline demo router</span>
+      <span class="badge badge-info" id="ctl-badge">Synthetic fixtures</span>
+      <span class="badge" id="kill-badge">Kill switch: idle</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel chat-panel" aria-label="Agent chat">
+      <div class="panel-head">
+        <h2>Guardian console</h2>
+        <span class="sub">Published network: <code>attestmesh</code> · front agent: <code>attestmesh_guardian</code></span>
+      </div>
+      <div id="messages" class="messages" role="log" aria-live="polite" aria-label="Conversation">
+        <div class="msg msg-assistant">
+          <div class="msg-meta">AttestMesh guardian</div>
+          <div class="msg-body">Ask me to verify a cycle, summarize synthetic canary telemetry, or engage the consent-gated kill switch. All evidence is offline and synthetic.</div>
+        </div>
+      </div>
+      <div class="quick" aria-label="Suggested prompts">
+        <button type="button" class="chip" data-prompt="Verify cycle cyc-003 against its off-host anchor.">Verify cyc-003</button>
+        <button type="button" class="chip" data-prompt="Show the single-leaf tamper demo: why does the score drop from 100 to 58?">Tamper demo 100→58</button>
+        <button type="button" class="chip" data-prompt="Summarize canary telemetry across all cycles.">Canary summary</button>
+        <button type="button" class="chip" data-prompt="Engage the kill switch for the canary lab.">Kill switch (asks first)</button>
+      </div>
+      <div class="inputbar ns-inputbar">
+        <textarea id="ns-input" data-agent-check="input" rows="2" aria-label="Message" placeholder="Ask about cycle integrity, canary telemetry, or the kill switch..."></textarea>
+        <button id="ns-send" data-agent-check="send" type="button" class="btn-primary">Send</button>
+      </div>
+      <p class="hint" id="status-line">Ready · synthetic fixtures only · no live AWS calls</p>
+    </section>
+
+    <aside class="panel evidence-panel" aria-label="Integrity evidence">
+      <div class="panel-head">
+        <h2>Evidence &amp; grounding</h2>
+        <span class="sub">Local site actions</span>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="score-num">—</div>
+        <div>
+          <div class="score-label" id="verdict-label">Awaiting verification</div>
+          <div class="score-sub" id="host-view">Host-local console: not run</div>
+        </div>
+      </div>
+      <div class="kv" id="evidence-kv">
+        <div><span>Cycle</span><strong id="ev-cycle">—</strong></div>
+        <div><span>Committed root</span><strong id="ev-root">—</strong></div>
+        <div><span>Recomputed root</span><strong id="ev-recomputed">—</strong></div>
+        <div><span>Canary rows</span><strong id="ev-rows">—</strong></div>
+      </div>
+      <h3 class="section-title">Verification checks</h3>
+      <ul id="checks-list" class="checks"><li class="muted">Run a verification to see PASS / WARN / FAIL checks.</li></ul>
+      <h3 class="section-title">Trust boundary</h3>
+      <p class="boundary" id="boundary-text">Anchored integrity after write is proved. Host cleanliness before write and whether a canary fired are not proved by hashing. S3 Object Lock in an independent account is assumed.</p>
+      <p class="footer-note">MIT · derived from <code>attestkit/demo/fixtures</code> · synthetic/sanitized</p>
+    </aside>
+  </main>
+
+  <dialog id="kill-dialog" role="dialog" aria-modal="true" aria-labelledby="kill-title" aria-describedby="kill-desc">
+    <div class="dialog-card">
+      <div class="dialog-icon" aria-hidden="true">!</div>
+      <h2 id="kill-title">Irreversible action: kill_switch</h2>
+      <p id="kill-desc">This action cannot be undone. Review the exact arguments before deciding. Nothing will happen if you answer No.</p>
+      <pre id="kill-args" class="args"></pre>
+      <div class="dialog-actions">
+        <button id="kill-no" type="button" class="btn-ghost">No, do not engage</button>
+        <button id="kill-yes" type="button" class="btn-danger">Yes, engage kill switch (demo)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

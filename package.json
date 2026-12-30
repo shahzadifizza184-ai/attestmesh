@@ -1,0 +1,12 @@
+{
+  "name": "attestmesh",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Open Agentic Web conforming canary integrity node with AttestKit semantics",
+  "license": "MIT",
+  "scripts": {
+    "start": "node dev-server.mjs",
+    "validate": "node validate.mjs"
+  }
+}

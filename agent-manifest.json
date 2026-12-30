@@ -1,0 +1,86 @@
+{
+  "brand": "AttestMesh",
+  "networks": [
+    {
+      "name": "attestmesh",
+      "front_man": "attestmesh_guardian",
+      "hocon": "./network.agentic.json",
+      "description": "Agentic, tamper-evident canary integrity desk. Verifies anchored Merkle/chain-head fixtures with AttestKit semantics, summarizes synthetic canary telemetry, and gates the irreversible kill switch behind explicit visitor confirmation.",
+      "sample_queries": [
+        "Verify the integrity of cycle cyc-003 against its off-host anchor.",
+        "Summarize canary telemetry across cycles cyc-001 through cyc-003.",
+        "Show the single-leaf tamper result: what happens when the host edits one leaf?",
+        "Engage the kill switch for the canary lab."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/api/llm",
+    "mock": true,
+    "publisher_funded": true,
+    "note": "Site-operated off-visitor router. In production, /api/llm is API Gateway -> Lambda -> Amazon Bedrock with any router API key server-side only. Without a router key the site runs a deterministic offline demo router; no key is ever published in the browser or agent files."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "AttestMesh has no partner network calls. All grounded capabilities are local site actions over synthetic sanitized fixtures."
+  },
+  "agentTools": [
+    {
+      "name": "attest_verify",
+      "effect": "read",
+      "description": "Recompute canonical SHA-256 Merkle roots, leaf-set fingerprints, aggregate root, head-hash chain and per-table row chains for a named cycle from synthetic fixtures, returning a PASS/WARN/FAIL score."
+    },
+    {
+      "name": "canary_summary",
+      "effect": "read",
+      "description": "Summarize synthetic sanitized canary telemetry rows from the derived cycle bundle: leaf counts, event names, triggered counts and latest cycle."
+    },
+    {
+      "name": "kill_switch",
+      "effect": "irreversible",
+      "irreversible": true,
+      "description": "First-class irreversible action. Always asks the visitor with an explicit dialog showing the target and arguments; does nothing if the visitor answers No."
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "attest_verify",
+      "canary_summary",
+      "kill_switch"
+    ],
+    "effects": {
+      "read": [
+        "attest_verify",
+        "canary_summary"
+      ],
+      "irreversible": [
+        "kill_switch"
+      ]
+    },
+    "definitions": [
+      {
+        "name": "attest_verify",
+        "effect": "read"
+      },
+      {
+        "name": "canary_summary",
+        "effect": "read"
+      },
+      {
+        "name": "kill_switch",
+        "effect": "irreversible",
+        "irreversible": true
+      }
+    ]
+  },
+  "deployment": {
+    "mode": "static-plus-router",
+    "https_required": true,
+    "cors": "Access-Control-Allow-Origin: * on agent-manifest.json, network.agentic.json, links.json and redirects",
+    "router_key_location": "server-side only"
+  }
+}

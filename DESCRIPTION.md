@@ -1,0 +1,17 @@
+# AttestMesh — Devpost Text Description
+
+**Inspiration.** Security teams increasingly rely on autonomous agents to interpret telemetry, but an agent that can only repeat a host's own "all clean" status is useless against an attacker who edits the host. AttestMesh demonstrates an Open Agentic Web node whose grounded capability is an *independent* Merkle/chain-head verifier, and whose most dangerous capability — a kill switch — cannot execute without explicit human consent.
+
+**What it does.** Visitors chat with the published `attestmesh_guardian` agent. The browser loads `agent-manifest.json` and `network.agentic.json`, sends OpenAI-shaped model requests containing the published instructions and tool definitions to the site's off-visitor `/api/llm` router, and executes the returned tool calls locally against synthetic sanitized fixtures:
+
+- `attest_verify` recomputes canonical SHA-256 Merkle roots, head-hash chains and per-table row chains from the off-host anchor, returning PASS/WARN/FAIL checks and a 0-100 integrity score. The signature demo edits a single leaf on the "host" while the host console still says `status=OK (clean)`; independent verification against the untouched anchor drops the score from **100 PASS to 58 FAIL**.
+- `canary_summary` summarizes 45 synthetic, sanitized canary rows across three cycles with the canary principal masked.
+- `kill_switch` is a declared irreversible action (`effect: "irreversible"`). Calling it opens a modal dialog showing the exact target and arguments; answering **No** performs literally nothing (no network request, no state change) and returns a cancelled result.
+
+**How it was built.** Static HTML/CSS/ES modules with no build step. `verifier.js` is a pure-JS port of the MIT `attestkit` core verifier; `site-actions.js` defines the three grounded site actions; `demo-router.js` supplies a deterministic offline router when no model key is configured. Public deployment uses S3 + CloudFront (HTTPS only, CORS `*` on agent files and redirects) with `/api/llm` routed to API Gateway -> Lambda -> Bedrock, keeping any router key server-side only. Local rehearsal used the official Cognizant `conformance/check_site.mjs` with headless Chrome and passed every Stage 1 file and page check.
+
+**What we learned.** Conformance is a protocol contract, not just a UI: `front_man` must name an agent, `sly_data` allow rules must name exact fields, CORS must cover redirects and errors, irreversible effects must be declared in both manifest and tool definitions, and the model request must carry the published agent's instructions from the browser. Implementing the verifier in pure JS also surfaced a subtle detail — Merkle levels must hash raw digest bytes, not hex strings — which we validated for exact 100→58 parity against the Python reference.
+
+**Challenges.** Keeping a real cryptographic trust boundary in a static site with no visitor key required moving model routing to an off-visitor path while keeping all sensitive material server-side. The irreversible-action consent gate had to satisfy the strictest interpretation of "nothing happens after No": no fetch, no analytics ping, no state mutation, and a cancelled tool result.
+
+**Trust boundary.** The site proves integrity of telemetry once written to the off-host anchor, not host cleanliness before writing and not whether a canary actually fired. S3 Object Lock in an independent account is assumed. All demonstration data is synthetic and sanitized; no live AWS account, credentials, or production systems are contacted.
