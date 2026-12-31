@@ -80,9 +80,9 @@ export function routeChat(body) {
     name: m.name,
     content: typeof m.content === "string" ? m.content : "",
   }));
-  const verified = results.find((r) => r.name === "website_attest_verify");
-  const summary = results.find((r) => r.name === "website_canary_summary");
-  const kill = results.find((r) => r.name === "website_kill_switch");
+  const verified = results.filter((r) => r.name === "website_attest_verify").at(-1);
+  const summary = results.filter((r) => r.name === "website_canary_summary").at(-1);
+  const kill = results.filter((r) => r.name === "website_kill_switch").at(-1);
   const lines = [];
   if (verified) {
     try {
